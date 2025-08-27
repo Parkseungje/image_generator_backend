@@ -1,0 +1,11 @@
+# Gradle + JDK 17
+FROM gradle:8.8-jdk17 AS dev
+WORKDIR /app
+# 소스 볼륨 마운트로 대체. 필요한 경우 의존성 선캐시를 원하면 아래 두 줄을 켜고 settings/build만 먼저 복사해도 됨.
+# COPY build.gradle settings.gradle gradle.properties ./
+# RUN gradle --no-daemon dependencies
+
+EXPOSE 8080
+# 테스트 스킵, 핫리로드 환경 (spring-devtools 권장)
+CMD ["bash", "-lc", "./gradlew bootRun -x test --no-daemon"]
+
